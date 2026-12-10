@@ -1,0 +1,185 @@
+:root{
+  --sfondo_main:#EEF1F4;
+  --sfondo_header_e_footer:#2E4057;
+  --sfondo_nav:#3D5470;
+  --card:#F8FAFB;
+
+
+  --bordo_nav_selezionato:#3F6F9A;
+  --bianco:#FFFFFF;
+  --evidenziato: #DDE7F0;
+  --testo:       #263441;
+  --testo-2:     #5A6B7B;
+  --bordo:       #D3DAE1;
+  --occupato:    #F2DEDC;
+  --occupato-testo: #7A2E2A;
+}
+
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+header{
+    display: flex;
+    text-align: center;
+    align-items: center;
+    position: sticky;
+    top:env(safe-area-inset-top,0px);
+    padding: 25px 5px;
+    background-color: var(--sfondo_header_e_footer);
+    color: var(--bianco);
+    z-index: 30;
+}
+
+header.show{border-bottom:1px solid rgba(128,128,128,.25);}
+
+header > h1 {
+    flex: auto;
+}
+
+.burger{
+    position: absolute;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    width:44px;
+    height:44px;
+    border:0;
+    background:none;
+    cursor:pointer;
+    right: 5px;
+    gap:6px;
+}
+.burger span{
+    display:block;
+    width:26px;
+    height:3px;
+    border-radius:2px;
+    background:var(--bianco);
+    transition:transform .35s,opacity .25s,background .3s
+}
+.burger:focus-visible{
+    outline:2px solid #7bd8b0;
+    outline-offset:2px
+}
+.burger.open span{background:var(--bianco)}
+.burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+
+.menu{
+    position:fixed;
+    left:0;
+    right:0;
+    top:0;
+    z-index:20;
+    background:var(--sfondo_header_e_footer);
+    color:var(--bianco);
+    padding:105px 25px 25px;
+    max-height:100vh;
+    max-height:100dvh;
+    overflow-y:auto;
+    transform:translateY(-100%);visibility:hidden;
+    transition:transform .45s cubic-bezier(.77,0,.18,1),visibility 0s .45s;
+    border-radius:0 0 22px 22px
+}
+.menu.open{
+    transform:translateY(0);
+    visibility:visible;
+    transition:transform .45s cubic-bezier(.77,0,.18,1)
+}
+
+.menu a{
+    display:block;
+    padding:16px 0;
+    color:inherit;
+    text-decoration:none;
+    font-size:1.25rem;
+    border-bottom:1px solid rgba(128,128,128,.25)
+}
+
+/*Mettere qualche trasformazione per ingrandire il testo su focus e colore*/
+.menu a:hover,.menu a:focus-visible{
+    color:#7bd8b0;
+    outline:none
+}
+
+/* sfondo_main scuro dietro al menu */
+.overlay{
+    position:fixed;
+    inset:0;
+    z-index:10;
+    background:rgba(0,0,0,.45);
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .35s
+}
+.overlay.show{
+    opacity:1;
+    pointer-events:auto
+}
+
+body{
+    min-height: 100%;
+    min-height: 100dvh; /*Imposto l'altezza minima in modo da avere il footer schiacciato in fondo alla pagina*/
+    display: flex;
+    flex-direction: column;
+}
+
+main{
+    flex: 1; /*Occupa tutto lo spazio disponibile (100% definito sopra) e spinge il footer sul bordo basso della pagina*/
+    background-color: var(--sfondo_main);
+    color: var(--testo);
+}
+
+footer{
+    background-color: var(--sfondo_header_e_footer);
+    color: var(--bianco);
+    text-align: center;
+    padding:15px 5px;
+}
+
+@media (prefers-reduced-motion:reduce){.menu,.burger span,.overlay{transition:none}}
+
+@media (min-width:600px) {  
+
+    header{
+        padding: 15px 5px;
+    }
+
+    .burger, .overlay{
+        display: none;
+    }
+
+    .menu{
+    position: relative;
+    visibility: visible;
+    display: flex;
+    text-align: center;
+    border-radius: 0;
+    padding: 0;
+    max-height: none;
+    overflow: visible;
+    transform: none;
+    transition: none;
+    }
+    
+    .menu > a{
+        flex: 1;
+        background-color: var(--sfondo_nav);
+        padding: 10px 0;
+    }
+
+}
+
+@media (min-width:768px) {
+
+}
+
+@media (min-width:1024px) {
+}

@@ -1,6 +1,21 @@
+
+main{
+    padding: 15px 25px;
+}
+
+
+
 @media (min-width:600px){
-    .menu > a:nth-child(3){
+    .menu > a:nth-child(2){
         background-color: var(--sfondo_header_e_footer);
         border-bottom: 3px solid var(--bordo_nav_selezionato);
+    }
+
+    main{
+        padding: 45px 65px 55px;
+    }
+
+    main > section{
+    
     }
 }

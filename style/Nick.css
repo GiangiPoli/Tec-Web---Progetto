@@ -1,5 +1,5 @@
 @media (min-width:600px){
-    .menu > a:nth-child(2){
+    .menu > a:last-child{
         background-color: var(--sfondo_header_e_footer);
         border-bottom: 3px solid var(--bordo_nav_selezionato);
     }

@@ -1,18 +1,9 @@
 :root{
-  --sfondo_main:#EEF1F4;
-  --sfondo_header_e_footer:#2E4057;
-  --sfondo_nav:#3D5470;
-  --card:#F8FAFB;
-
-
-  --bordo_nav_selezionato:#3F6F9A;
+  --sfondo_main:#EFF1F6;
+  --sfondo_header_e_footer:#343F5C;
+   --bordo_nav_selezionato:#DFE4F0;
+  --sfondo_nav:#445275;
   --bianco:#FFFFFF;
-  --evidenziato: #DDE7F0;
-  --testo:       #263441;
-  --testo-2:     #5A6B7B;
-  --bordo:       #D3DAE1;
-  --occupato:    #F2DEDC;
-  --occupato-testo: #7A2E2A;
 }
 
 html{scroll-padding-top:env(safe-area-inset-top,0px)}

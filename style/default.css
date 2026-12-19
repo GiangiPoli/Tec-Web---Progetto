@@ -1,9 +1,10 @@
 :root{
   --sfondo_main:#EFF1F6;
-  --sfondo_header_e_footer:#343F5C;
-   --bordo_nav_selezionato:#DFE4F0;
-  --sfondo_nav:#445275;
-  --bianco:#FFFFFF;
+  --sfondo_header_e_footer:#363E5D;
+  --bordo_nav_selezionato:#DFE4F0;
+  --sfondo_nav_hover: #3E476B;
+  --sfondo_nav:#4B557A;
+  --testo_header_e_footer:#FFFFFF;
 }
 
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -22,7 +23,7 @@ header{
     top:env(safe-area-inset-top,0px);
     padding: 25px 5px;
     background-color: var(--sfondo_header_e_footer);
-    color: var(--bianco);
+    color: var(--testo_header_e_footer);
     z-index: 30;
 }
 
@@ -51,14 +52,14 @@ header > h1 {
     width:26px;
     height:3px;
     border-radius:2px;
-    background:var(--bianco);
+    background:var(--testo_header_e_footer);
     transition:transform .35s,opacity .25s,background .3s
 }
 .burger:focus-visible{
     outline:2px solid #7bd8b0;
     outline-offset:2px
 }
-.burger.open span{background:var(--bianco)}
+.burger.open span{background:var(--testo_header_e_footer)}
 .burger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
 .burger.open span:nth-child(2){opacity:0}
 .burger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
@@ -70,7 +71,7 @@ header > h1 {
     top:0;
     z-index:20;
     background:var(--sfondo_header_e_footer);
-    color:var(--bianco);
+    color:var(--testo_header_e_footer);
     padding:105px 25px 25px;
     max-height:100vh;
     max-height:100dvh;
@@ -96,7 +97,8 @@ header > h1 {
 
 /*Mettere qualche trasformazione per ingrandire il testo su focus e colore*/
 .menu a:hover,.menu a:focus-visible{
-    color:#7bd8b0;
+    background-color: var(--sfondo_nav_hover);
+    transition: all 0.2s ease;
     outline:none
 }
 
@@ -130,14 +132,14 @@ main{
 
 footer{
     background-color: var(--sfondo_header_e_footer);
-    color: var(--bianco);
+    color: var(--testo_header_e_footer);
     text-align: center;
     padding:15px 5px;
 }
 
 @media (prefers-reduced-motion:reduce){.menu,.burger span,.overlay{transition:none}}
 
-@media (min-width:600px) {  
+@media (min-width:768px) {  
 
     header{
         padding: 15px 5px;
@@ -166,11 +168,4 @@ footer{
         padding: 10px 0;
     }
 
-}
-
-@media (min-width:768px) {
-
-}
-
-@media (min-width:1024px) {
 }

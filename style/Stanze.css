@@ -1,21 +1,133 @@
-
-main{
-    padding: 15px 25px;
+:root{
+    --sottotitolo: #5A627A;
+    --titolo:black;
+    --testo: #595959; 
+    --bordo_section: #D0D6E1;
+    --card: #F8F9FC;
 }
 
 
+main{
+    padding: 20px 25px;
+}
 
-@media (min-width:600px){
+main > h3{
+    font-size:14px;
+    color: var(--sottotitolo);
+    letter-spacing: 2px;
+}
+
+main > h1{
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 35px;
+    margin-top: 20px;
+    color: var(--titolo);
+}
+
+main > h1 > span{
+    font-style: italic;       
+    font-weight: 500;
+    letter-spacing: -1px;
+}
+
+main > p{
+    margin-top: 12px;
+    color: var(--testo);
+}
+
+main > section{
+    margin: 40px 0;
+    padding: 40px 0;
+    border-top: 1px solid var(--bordo_section);
+    border-bottom: 1px solid var(--bordo_section);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+main > section > article {
+    width: 100%;
+    background-color: var(--card);
+    box-sizing: border-box;
+    border: 1px solid var(--bordo_section);
+    border-radius: 10px;
+    overflow: hidden; /*In questo modo viene adattato il border-radius dell'immagine a quello asseganto all'article*/
+}
+
+main > section > article > img{
+    width: 100%;
+    object-fit: cover;
+}
+
+hr{
+    border: none; /*In modo da rimuovere lo stile di default del browser*/
+    border-top: 1px solid var(--bordo_section);
+    margin: 12px 0;
+}
+
+main > section > article > div{
+    padding: 8px;
+}
+
+main > section > article h2{
+    margin: 20px 0;
+    font-size: 20px;
+}
+
+main > section > article button{
+    display: block;
+    width: 90%;
+    margin: auto;
+    margin-bottom: 8px;
+    text-align: center;
+    padding: 10px 0;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--sfondo_header_e_footer);
+    color: var(--testo_header_e_footer);
+    font-size: 16px;
+}
+
+@media (min-width:768px){
     .menu > a:nth-child(2){
         background-color: var(--sfondo_header_e_footer);
         border-bottom: 3px solid var(--bordo_nav_selezionato);
     }
 
     main{
-        padding: 45px 65px 55px;
+        padding: 45px 55px 55px;
     }
 
-    main > section{
-    
+    main > h1{
+        font-size: 46px;
+        margin-top: 40px;
+    }
+
+    main > p{
+        margin-top: 20px;
+    }
+
+    main > section > article{
+        width: 47%;
+    }
+
+    main > section > article > div{
+        padding: 15px;
+    }
+}
+
+@media (min-width:1024px){
+
+    main > h1{
+        font-size: 50px;
+    }
+
+    main > section > article{
+        width: 31%;
+    }
+    main > section > article > div{
+        padding: 20px;
     }
 }
